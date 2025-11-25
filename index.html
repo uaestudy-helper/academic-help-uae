@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE Study Support</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b0f19;
+        font-family: "Segoe UI", sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 25px;
+        font-size: 32px;
+        font-weight: 700;
+        text-shadow: 0 0 12px #00e1ff;
+    }
+
+    /* BEAUTIFUL ROUNDED NEON CLOCK */
+    .clock-container {
+        margin: 35px auto 10px;
+        width: 90%;
+        max-width: 350px;
+        padding: 25px;
+        border-radius: 30px;
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(0, 255, 255, 0.4);
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.35), inset 0 0 25px rgba(0,255,255,0.2);
+    }
+
+    .clock-time {
+        font-size: 38px;
+        font-weight: bold;
+        color: #7fefff;
+        text-shadow: 0 0 15px #00e1ff;
+    }
+
+    .clock-date {
+        margin-top: 8px;
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    /* SUBJECT CARDS GRID */
+    .subject-grid {
+        display: grid;
+        max-width: 1100px;
+        margin: 40px auto;
+        gap: 35px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .subject-card {
+        background: #101624;
+        padding: 25px;
+        border-radius: 25px;
+        box-shadow: 0 0 20px rgba(0, 200, 255, 0.25);
+        transition: 0.3s;
+        text-align: center;
+    }
+
+    .subject-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 30px rgba(0, 200, 255, 0.6);
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 4px solid #00d9ff;
+        box-shadow: 0 0 20px #00d9ff;
+    }
+
+    .subject-card h3 {
+        margin: 0;
+        font-size: 26px;
+        text-shadow: 0 0 10px #00d9ff;
+    }
+
+    .stream {
+        font-size: 14px;
+        opacity: 0.85;
+        margin-bottom: 12px;
+    }
+
+    .course-list {
+        text-align: left;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 15px 0;
+        font-size: 14px;
+    }
+
+    .course-list li {
+        margin-bottom: 5px;
+        opacity: 0.9;
+    }
+
+    .wa-contact {
+        margin-top: 12px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .wa-contact img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .wa-contact a {
+        color: #25d366;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    /* UNIVERSITY GRID */
+    .uni-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 25px;
+        padding: 20px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .uni-card {
+        background: #101624;
+        border-radius: 20px;
+        padding: 15px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 0 12px rgba(255,255,255,0.1);
+    }
+
+    .uni-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 25px rgba(0,200,255,0.6);
+    }
+
+    .uni-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border: 4px solid #00d9ff;
+        box-shadow: 0 0 18px #00d9ff;
+    }
+
+    .uni-name {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    /* ACADEMIC HELP SECTION */
+    .help-section {
+        margin-top: 50px;
+        margin-bottom: 40px;
+    }
+
+    .help-title {
+        font-size: 30px;
+        text-shadow: 0 0 15px #00d9ff;
+    }
+
+    .help-items {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .help-box {
+        background: #101624;
+        padding: 14px 22px;
+        border-radius: 18px;
+        font-size: 16px;
+        box-shadow: 0 0 15px rgba(0,200,255,0.3);
+        transition: 0.3s;
+    }
+
+    .help-box:hover {
+        box-shadow: 0 0 25px rgba(0,200,255,0.7);
+        transform: translateY(-4px);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>UAE Study Support</h1>
+
+<!-- CLOCK -->
+<div class="clock-container">
+    <div id="uaeTime" class="clock-time">--:--</div>
+    <div id="uaeDate" class="clock-date">Loading...</div>
+</div>
+
+<script>
+function updateClock() {
+    const timeFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dubai",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+    const dateFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dubai",
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    document.getElementById("uaeTime").textContent = timeFmt.format(new Date());
+    document.getElementById("uaeDate").textContent = dateFmt.format(new Date());
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+<!-- SUBJECT CARDS -->
+<h2 style="margin-top: 45px; font-size: 30px; text-shadow: 0 0 15px #00d9ff;">
+    Subjects & Tutors
+</h2>
+
+<div class="subject-grid">
+
+    <!-- ⭐ PHYSICS -->
+    <div class="subject-card">
+        <img class="avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbyaY5-FS4jOtbfsvx43ulzE1hrbmy6j6IYA&s">
+        <h3>Anmol</h3>
+        <p class="stream">Physics Specialist</p>
+
+        <ul class="course-list">
+            <li>Classical Mechanics / Dynamics</li>
+            <li>Electromagnetism / Circuits</li>
+            <li>Thermodynamics / Heat</li>
+            <li>Quantum Mechanics / Basics</li>
+            <li>Optics / Waves</li>
+            <li>Modern Physics / Atoms</li>
+            <li>Physics I / Physics II</li>
+            <li>Physics III / Engineering Physics</li>
+            <li>Vibrations / Oscillations</li>
+            <li>Fields / Forces</li>
+        </ul>
+
+        <div class="wa-contact">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+            <a href="https://wa.me/917728861594">+91 7728861594</a>
+        </div>
+    </div>
+
+    <!-- ⭐ COMPUTER SCIENCE -->
+    <div class="subject-card">
+        <img class="avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTseqjEPlP8Q8WLApEsDF4q2j_N1Mb2Wx8ftw&s">
+        <h3>Divesh</h3>
+        <p class="stream">Computer Science Expert</p>
+
+        <ul class="course-list">
+            <li>C / C++ / Java / Python</li>
+            <li>Data Structures / Algorithms</li>
+            <li>Operating Systems / OS Lab</li>
+            <li>Database Systems / SQL / NoSQL</li>
+            <li>Computer Networks / Cyber Security</li>
+            <li>IoT / Arduino / Tinkercad</li>
+            <li>Digital Logic / Digital Systems</li>
+            <li>Web Dev / HTML / CSS / JS</li>
+            <li>Software Engineering / SDLC</li>
+            <li>AI Intro / Machine Learning Basics</li>
+        </ul>
+
+        <div class="wa-contact">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+            <a href="https://wa.me/919509617330">+91 9509617330</a>
+        </div>
+    </div>
+
+    <!-- ⭐ ELECTRICAL -->
+    <div class="subject-card">
+        <img class="avatar" src="https://i.pinimg.com/736x/4d/56/c5/4d56c545041d4b59f9251182036dfe37.jpg">
+        <h3>Nandan</h3>
+        <p class="stream">Electrical Engineering Expert</p>
+
+        <ul class="course-list">
+            <li>Electrical Circuits / Labs</li>
+            <li>Digital Systems / Logic</li>
+            <li>Power Systems / Machines</li>
+            <li>Renewable Energy / Solar</li>
+            <li>Control Systems / Feedback</li>
+            <li>Microprocessors / Microcontrollers</li>
+            <li>Signal Processing / Filters</li>
+            <li>Electronics I / II</li>
+            <li>Power Station / Distribution</li>
+            <li>Embedded C / PCB Basics</li>
+        </ul>
+
+        <div class="wa-contact">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+            <a href="https://wa.me/919461251870">+91 9461251870</a>
+        </div>
+    </div>
+
+    <!-- ⭐ MATHEMATICS -->
+    <div class="subject-card">
+        <img class="avatar" src="https://e1.pxfuel.com/desktop-wallpaper/534/739/desktop-wallpaper-iron-man-arc-reactor-tony-stark-heart.jpg">
+        <h3>Nitya</h3>
+        <p class="stream">Mathematics Specialist</p>
+
+        <ul class="course-list">
+            <li>Calculus I / II / III</li>
+            <li>Linear Algebra / Matrices</li>
+            <li>Probability / Statistics</li>
+            <li>Discrete Math / Logic</li>
+            <li>Differential Equations / ODE</li>
+            <li>Real Analysis / Sequences</li>
+            <li>Numerical Methods / Approximation</li>
+            <li>Abstract Algebra / Groups</li>
+            <li>Engineering Math I / II</li>
+            <li>Vector Calculus / Multivariable</li>
+        </ul>
+
+        <div class="wa-contact">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+            <a href="https://wa.me/917396944793">+91 7396944793</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- ACADEMIC HELP SECTION -->
+<div class="help-section">
+    <h2 class="help-title">Academic Help</h2>
+
+    <div class="help-items">
+        <div class="help-box">Quiz</div>
+        <div class="help-box">Assignment</div>
+        <div class="help-box">Exam</div>
+        <div class="help-box">Project</div>
+        <div class="help-box">Presentation</div>
+        <div class="help-box">Test</div>
+    </div>
+</div>
+
+<!-- UNIVERSITIES -->
+<h2 style="margin-top: 40px; font-size: 28px;">Top UAE Universities</h2>
+
+<div class="uni-grid">
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://www.ku.ac.ae/wp-content/uploads/2020/09/Khalifa-University-Campus-at-Night-1.jpg">
+        <div class="uni-name">Khalifa University</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU66wU0vAttEXAeiaRaLMzlaOhdTl4UsFTqg&s">
+        <div class="uni-name">AUS Sharjah</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAFy0cGrNMB8q0R7Pd7KiGTE22_hSEdKpBLQ&s">
+        <div class="uni-name">Abu Dhabi University (ADU)</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb6hfVzg7sll6R-YHrxRFI7dS6UkB5i0aZGQ&s">
+        <div class="uni-name">University of Sharjah (UoS)</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://www.zu.ac.ae/main/files/contents/news/rankings22/rankings22_b.jpg">
+        <div class="uni-name">Zayed University (ZU)</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://www.uaeu.ac.ae/img/program-img.png">
+        <div class="uni-name">UAE University (UAEU)</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcNsKATiWi_4Trfxr4KTrA6iV2baE3raSBMw&s">
+        <div class="uni-name">HCT Colleges</div>
+    </div>
+
+    <div class="uni-card">
+        <img class="uni-img" src="https://studyabroadupdates.com/wp-content/uploads/2022/11/ajmaan-uni-1-1-1024x535.webp">
+        <div class="uni-name">Ajman University</div>
+    </div>
+
+</div>
+
+</body>
+</html>
